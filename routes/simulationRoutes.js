@@ -30,8 +30,11 @@ router.post(
 );
 
 router.put(
+
   "/:id",
+
   updateSimulation
+
 );
 
 router.delete(

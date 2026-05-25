@@ -16,23 +16,15 @@ require("./routes/simulationRoutes");
 const errorHandler =
 require("./middleware/errorMiddleware");
 
-// ENV Config
-
 dotenv.config();
-
-// Database
 
 connectDB();
 
 const app = express();
 
-// Middleware
-
 app.use(cors());
 
 app.use(express.json());
-
-// Routes
 
 app.use(
 
@@ -41,16 +33,10 @@ app.use(
   simulationRoutes
 );
 
-// Error Middleware
-
 app.use(errorHandler);
-
-// Port
 
 const PORT =
 process.env.PORT || 3100;
-
-// Server
 
 app.listen(PORT, () => {
 

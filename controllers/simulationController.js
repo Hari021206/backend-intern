@@ -1,8 +1,6 @@
 const Simulation =
 require("../models/simulationModel");
 
-// GET
-
 const getSimulations =
 async (req, res) => {
 
@@ -21,8 +19,6 @@ async (req, res) => {
     });
   }
 };
-
-// CREATE
 
 const createSimulation =
 async (req, res) => {
@@ -75,45 +71,54 @@ async (req, res) => {
   }
 };
 
-// UPDATE
+const updateSimulation = async (
 
-const updateSimulation =
-async (req, res) => {
+  req,
+  res
+
+) => {
 
   try {
 
-    const simulation =
-    await Simulation.findById(
-      req.params.id
+    const updatedSimulation =
+
+    await Simulation.findByIdAndUpdate(
+
+      req.params.id,
+
+      req.body,
+
+      {
+        new: true
+      }
+
     );
 
-    if (!simulation) {
+    if (!updatedSimulation) {
 
       return res.status(404).json({
 
         message:
         "Simulation not found"
+
       });
     }
 
-    simulation.status =
-    req.body.status ||
-    simulation.status;
+    res.status(200).json(
 
-    await simulation.save();
+      updatedSimulation
 
-    res.json(simulation);
+    );
 
   } catch (error) {
 
     res.status(500).json({
 
       message:error.message
+
     });
   }
 };
-
-// DELETE
 
 const deleteSimulation =
 async (req, res) => {
